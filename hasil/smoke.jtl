@@ -1,0 +1,36 @@
+timeStamp,elapsed,label,responseCode,responseMessage,threadName,dataType,success,failureMessage,bytes,sentBytes,grpThreads,allThreads,URL,Latency,IdleTime,Connect
+1797695258378,92,Login,200,OK,Pengguna lokal 1-1,text,true,,285,246,1,1,http://127.0.0.1:18409/login,91,0,13
+1797695258832,39,Cari pesanan,200,OK,Pengguna lokal 1-1,text,true,,3072,253,2,2,http://127.0.0.1:18409/api/pesanan?status=PENDING&page=8&awal=2024-07-01&akhir=2024-08-01,39,0,1
+1797695259405,13,Cari pesanan,200,OK,Pengguna lokal 1-1,text,true,,3072,253,2,2,http://127.0.0.1:18409/api/pesanan?status=PENDING&page=8&awal=2024-07-01&akhir=2024-08-01,13,0,1
+1797695259344,108,Login,200,OK,Pengguna lokal 1-2,text,true,,285,246,2,2,http://127.0.0.1:18409/login,108,0,1
+1797695259716,26,Cari pesanan,200,OK,Pengguna lokal 1-1,text,true,,3072,253,2,2,http://127.0.0.1:18409/api/pesanan?status=PENDING&page=8&awal=2024-07-01&akhir=2024-08-01,26,0,1
+1797695260053,32,Cari pesanan,200,OK,Pengguna lokal 1-2,text,true,,3065,254,2,2,http://127.0.0.1:18409/api/pesanan?status=SHIPPED&page=11&awal=2025-12-01&akhir=2026-01-01,32,0,2
+1797695260235,110,Omzet bulanan,200,OK,Pengguna lokal 1-1,text,true,,233,231,2,2,http://127.0.0.1:18409/api/laporan?awal=2024-07-01&akhir=2024-08-01,110,0,1
+1797695260444,17,Cari pesanan,200,OK,Pengguna lokal 1-2,text,true,,3065,254,2,2,http://127.0.0.1:18409/api/pesanan?status=SHIPPED&page=11&awal=2025-12-01&akhir=2026-01-01,17,0,1
+1797695260940,22,Checkout,201,CREATED,Pengguna lokal 1-1,text,true,,187,325,2,2,http://127.0.0.1:18409/api/checkout,22,0,1
+1797695261135,28,Cari pesanan,200,OK,Pengguna lokal 1-2,text,true,,3065,254,2,2,http://127.0.0.1:18409/api/pesanan?status=SHIPPED&page=11&awal=2025-12-01&akhir=2026-01-01,28,0,2
+1797695261452,108,Login,200,OK,Pengguna lokal 1-1,text,true,,285,318,2,2,http://127.0.0.1:18409/login,108,0,2
+1797695261617,74,Omzet bulanan,200,OK,Pengguna lokal 1-2,text,true,,233,231,2,2,http://127.0.0.1:18409/api/laporan?awal=2025-12-01&akhir=2026-01-01,74,0,1
+1797695261863,18,Cari pesanan,200,OK,Pengguna lokal 1-1,text,true,,3013,251,2,2,http://127.0.0.1:18409/api/pesanan?status=PAID&page=11&awal=2024-06-01&akhir=2024-07-01,18,0,1
+1797695262411,25,Checkout,201,CREATED,Pengguna lokal 1-2,text,true,,187,325,2,2,http://127.0.0.1:18409/api/checkout,25,0,2
+1797695262455,21,Cari pesanan,200,OK,Pengguna lokal 1-1,text,true,,3013,251,2,2,http://127.0.0.1:18409/api/pesanan?status=PAID&page=11&awal=2024-06-01&akhir=2024-07-01,21,0,1
+1797695263064,108,Login,200,OK,Pengguna lokal 1-2,text,true,,285,318,2,2,http://127.0.0.1:18409/login,108,0,2
+1797695263203,12,Cari pesanan,200,OK,Pengguna lokal 1-1,text,true,,3013,251,2,2,http://127.0.0.1:18409/api/pesanan?status=PAID&page=11&awal=2024-06-01&akhir=2024-07-01,12,0,0
+1797695263431,23,Cari pesanan,200,OK,Pengguna lokal 1-2,text,true,,3069,253,2,2,http://127.0.0.1:18409/api/pesanan?status=SHIPPED&page=3&awal=2025-09-01&akhir=2025-10-01,23,0,1
+1797695263556,104,Omzet bulanan,200,OK,Pengguna lokal 1-1,text,true,,233,231,2,2,http://127.0.0.1:18409/api/laporan?awal=2024-06-01&akhir=2024-07-01,104,0,1
+1797695264026,27,Cari pesanan,200,OK,Pengguna lokal 1-2,text,true,,3069,253,2,2,http://127.0.0.1:18409/api/pesanan?status=SHIPPED&page=3&awal=2025-09-01&akhir=2025-10-01,27,0,1
+1797695264090,20,Checkout,201,CREATED,Pengguna lokal 1-1,text,true,,187,325,2,2,http://127.0.0.1:18409/api/checkout,20,0,0
+1797695264510,28,Cari pesanan,200,OK,Pengguna lokal 1-2,text,true,,3069,253,2,2,http://127.0.0.1:18409/api/pesanan?status=SHIPPED&page=3&awal=2025-09-01&akhir=2025-10-01,28,0,1
+1797695264700,108,Login,200,OK,Pengguna lokal 1-1,text,true,,285,318,2,2,http://127.0.0.1:18409/login,108,0,1
+1797695265002,96,Omzet bulanan,200,OK,Pengguna lokal 1-2,text,true,,233,231,2,2,http://127.0.0.1:18409/api/laporan?awal=2025-09-01&akhir=2025-10-01,96,0,1
+1797695265306,18,Cari pesanan,200,OK,Pengguna lokal 1-1,text,true,,3001,250,2,2,http://127.0.0.1:18409/api/pesanan?status=PAID&page=1&awal=2024-07-01&akhir=2024-08-01,18,0,1
+1797695265575,25,Checkout,201,CREATED,Pengguna lokal 1-2,text,true,,187,325,2,2,http://127.0.0.1:18409/api/checkout,24,0,1
+1797695265932,28,Cari pesanan,200,OK,Pengguna lokal 1-1,text,true,,3001,250,2,2,http://127.0.0.1:18409/api/pesanan?status=PAID&page=1&awal=2024-07-01&akhir=2024-08-01,28,0,2
+1797695266070,96,Login,200,OK,Pengguna lokal 1-2,text,true,,285,318,2,2,http://127.0.0.1:18409/login,96,0,1
+1797695266222,13,Cari pesanan,200,OK,Pengguna lokal 1-1,text,true,,3001,250,2,2,http://127.0.0.1:18409/api/pesanan?status=PAID&page=1&awal=2024-07-01&akhir=2024-08-01,13,0,1
+1797695266493,108,Omzet bulanan,200,OK,Pengguna lokal 1-1,text,true,,233,231,2,2,http://127.0.0.1:18409/api/laporan?awal=2024-07-01&akhir=2024-08-01,108,0,1
+1797695266855,33,Cari pesanan,200,OK,Pengguna lokal 1-2,text,true,,3060,253,2,2,http://127.0.0.1:18409/api/pesanan?status=SHIPPED&page=8&awal=2025-05-01&akhir=2025-06-01,33,0,1
+1797695267200,29,Cari pesanan,200,OK,Pengguna lokal 1-2,text,true,,3060,253,2,2,http://127.0.0.1:18409/api/pesanan?status=SHIPPED&page=8&awal=2025-05-01&akhir=2025-06-01,29,0,2
+1797695267262,19,Checkout,201,CREATED,Pengguna lokal 1-1,text,true,,187,324,2,2,http://127.0.0.1:18409/api/checkout,19,0,1
+1797695267677,13,Cari pesanan,200,OK,Pengguna lokal 1-2,text,true,,3060,253,2,2,http://127.0.0.1:18409/api/pesanan?status=SHIPPED&page=8&awal=2025-05-01&akhir=2025-06-01,13,0,1
+1797695267610,108,Login,200,OK,Pengguna lokal 1-1,text,true,,285,318,1,1,http://127.0.0.1:18409/login,108,0,2

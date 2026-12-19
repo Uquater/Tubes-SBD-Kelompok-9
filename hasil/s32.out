@@ -1,0 +1,20 @@
+WARNING: package sun.awt.X11 not in java.desktop
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+Creating summariser <summary>
+Created the tree successfully using proyek/rencana.jmx
+Starting standalone test @ 2026 Dec 19 22:50:55 WIB (1797695455775)
+Waiting for possible Shutdown/StopTestNow/HeapDump/ThreadDump message on port 4445
+summary +    168 in 00:00:04 =   40.4/s Avg:    42 Min:     8 Max:   151 Err:     0 (0.00%) Active: 32 Started: 32 Finished: 0
+summary +   1760 in 00:00:30 =   58.6/s Avg:    42 Min:     7 Max:   421 Err:     0 (0.00%) Active: 32 Started: 32 Finished: 0
+summary =   1928 in 00:00:34 =   56.4/s Avg:    42 Min:     7 Max:   421 Err:     0 (0.00%)
+summary +   1747 in 00:00:30 =   58.3/s Avg:    45 Min:     7 Max:   564 Err:     0 (0.00%) Active: 32 Started: 32 Finished: 0
+summary =   3675 in 00:01:04 =   57.3/s Avg:    44 Min:     7 Max:   564 Err:     0 (0.00%)
+summary +   1739 in 00:00:30 =   58.0/s Avg:    47 Min:     7 Max:   644 Err:     0 (0.00%) Active: 32 Started: 32 Finished: 0
+summary =   5414 in 00:01:34 =   57.5/s Avg:    45 Min:     7 Max:   644 Err:     0 (0.00%)
+summary +   1534 in 00:00:26 =   59.1/s Avg:    44 Min:     7 Max:   588 Err:     0 (0.00%) Active: 0 Started: 32 Finished: 32
+summary =   6948 in 00:02:00 =   57.8/s Avg:    44 Min:     7 Max:   644 Err:     0 (0.00%)
+Tidying up ...    @ 2026 Dec 19 22:52:55 WIB (1797695575949)
+... end of run

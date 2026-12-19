@@ -1,0 +1,12 @@
+.venv/
+local.json
+test.properties
+instance/
+pulih/
+salinan/
+data/
+*.sock*
+*.pid
+*.log
+replay.sql
+__pycache__/

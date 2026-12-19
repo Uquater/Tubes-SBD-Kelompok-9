@@ -1,0 +1,91 @@
+<!doctype html><html lang="id"><meta charset="utf-8"><title>Niaga • Kelompok 9</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#172e40;background:#f3f6f8;font:16px Arial}header{background:#123444;color:white;display:flex;align-items:center;gap:14px;padding:22px 5%}b{font-size:24px;letter-spacing:-1px}header small{margin-left:auto;font-size:15px}main{width:90%;margin:32px auto}article{padding:32px;background:white;border-radius:12px;border:1px solid #d9e1e8}#login{width:445px;margin:75px auto}h1{margin:6px 0 20px;font: bold 28px Arial}p{color:#4c6474}button,input,select{font:inherit;border-radius:6px;padding:11px 14px;margin:5px 6px 8px 0;border:1px solid #ccd7dc;background:white;color:#173349}button{cursor:pointer}button.active,button[type=submit]{background:#087864;color:white;border-color:#087864}#login input,#login button{width:100%;margin:10px 0 20px}table{width:100%;border-collapse:collapse;margin-top:16px}th,td{text-align:left;padding:12px 10px;border-bottom:1px solid #e2e8ec}th{background:#e8f0f3;font-size:14px}nav{margin-bottom:18px}td button{padding:4px 8px;margin:0}label{font-size:14px}output{color:#086152}#editor input{max-width:190px}tr:hover{background:#f3faf8}
+</style>
+<header><b>Niaga</b> / Transaksi E-Commerce <small>Kelompok 9 &nbsp; · &nbsp; IF-05-04</small></header>
+<main><article id="login"><h1>Masuk ke Niaga</h1><p>Gunakan akun sesuai hak akses Anda.</p>
+<form id="signin"><label>Nama pengguna<input name="user" required autocomplete="username"></label><label>Kata sandi<input type="password" name="pass" required autocomplete="current-password"></label><button type="submit">Masuk</button></form></article>
+<section id="panel" hidden><nav></nav><article><h1 id="title"></h1><form id="editor"></form><output></output><div id="list"></div></article></section><p id="error"></p></main>
+<script>
+const $=s=>document.querySelector(s)
+const titles={pesanan:'Daftar pesanan',produk:'Produk',pelanggan:'Pelanggan',checkout:'Buat pesanan',laporan:'Omzet bulanan'}
+const fields={produk:['nama_produk','kategori','harga','stok'],pelanggan:['nama_lengkap','email','kota'],checkout:['pelanggan_id','produk_id','jumlah']}
+let role,tab,page,edited
+async function call(url,method='GET',data){
+ const response=await fetch(url,{method,body:data})
+ if(!response.ok)throw Error('Permintaan gagal. Periksa data, hak akses, dan relasi transaksi.')
+ $('#error').textContent=''
+ return response.json()
+}
+window.onunhandledrejection=e=>$('#error').textContent=e.reason.message
+$('#signin').onsubmit=async e=>{
+ e.preventDefault()
+ role=(await call('/login','POST',new URLSearchParams(new FormData(e.target)))).role
+ $('#login').hidden=true
+ $('#panel').hidden=false
+ const tabs=role==='admin'?Object.keys(titles):['pesanan',role==='operator'?'checkout':'laporan']
+ for(const key of tabs){
+   const btn=document.createElement('button')
+   btn.textContent=titles[key]
+   btn.onclick=()=>openPage(key)
+   btn.id='tab-'+key
+   $('nav').append(btn)
+ }
+ openPage('pesanan')
+}
+function openPage(key){
+ tab=key;page=1;edited=null
+ $('output').textContent='';$('#list').replaceChildren()
+ document.querySelectorAll('nav button').forEach(b=>b.className=b.id==='tab-'+key?'active':'')
+ $('#title').textContent=titles[key]
+ const form=$('#editor')
+ if(key==='pesanan'){
+  form.innerHTML='<select name="status"><option>PAID</option><option>PENDING</option><option>SHIPPED</option><option>CANCELLED</option></select><input name="awal" type="date" value="2024-01-01"> sampai sebelum <input name="akhir" type="date" value="2026-01-01"><button type="submit">Cari</button><button type="button" id="prev">←</button><button type="button" id="next">→</button>'
+  $('#prev').onclick=()=>{page=Math.max(1,page-1);read()}
+  $('#next').onclick=()=>{page++;read()}
+ }else form.innerHTML=fields[key]?fields[key].map(f=>'<input required name="'+f+'" placeholder="'+f.replaceAll('_',' ')+'">').join('')+'<button type="submit">Simpan</button>':''
+ if(key!=='checkout')read()
+}
+$('#editor').onsubmit=async e=>{
+ e.preventDefault()
+ if(tab==='pesanan'){page=1;return read()}
+ const data=new URLSearchParams(new FormData(e.target))
+ if(edited)data.set(tab+'_id',edited)
+ const result=await call('/api/'+tab,edited?'PUT':'POST',data)
+ e.target.reset();edited=null
+ $('output').textContent=result.pesanan_id?'Pesanan #'+result.pesanan_id+' berhasil dibuat.':'Data tersimpan.'
+ if(tab!=='checkout')read()
+}
+async function read(){
+ const query=new URLSearchParams(new FormData($('#editor')))
+ query.set('page',page)
+ const rows=(await call('/api/'+tab+'?'+query)).data
+ const table=document.createElement('table')
+ $('#list').replaceChildren(table)
+ if(!rows.length){$('#list').textContent='Tidak ada data.';return}
+ const keys=Object.keys(rows[0])
+ const header=table.insertRow()
+ for(const key of keys.concat(tab==='laporan'?[]:['aksi'])){
+   const th=document.createElement('th');th.textContent=key.replaceAll('_',' ').toUpperCase();header.append(th)
+ }
+ for(const row of rows){
+   const tr=table.insertRow()
+   for(const k of keys){
+    let value=row[k]
+    if(['harga','total_harga','omzet'].includes(k))value='Rp'+Number(value).toLocaleString('id-ID')
+    tr.insertCell().textContent=value
+   }
+   if(tab==='laporan')continue
+   const actions=tr.insertCell()
+   function button(label,fn){const b=document.createElement('button');b.textContent=label;b.onclick=fn;actions.append(b)}
+   if(tab==='pesanan')button('Detail',async()=>{
+     const details=(await call('/api/detail?id='+row.pesanan_id)).data
+     $('output').textContent='Pesanan #'+row.pesanan_id+' · '+details.map(d=>d.jumlah+' × '+d.nama_produk+' · Rp'+Number(d.subtotal).toLocaleString('id-ID')).join(', ')
+   })
+   else{
+     button('Ubah',()=>{edited=row[tab+'_id'];for(const f of fields[tab])$('#editor').elements[f].value=row[f]})
+     button('Hapus',async()=>{if(confirm('Hapus data ini?')){await call('/api/'+tab,'DELETE',new URLSearchParams({[tab+'_id']:row[tab+'_id']}));read()}})
+   }
+ }
+}
+</script></html>

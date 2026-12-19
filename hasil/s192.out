@@ -1,0 +1,22 @@
+WARNING: package sun.awt.X11 not in java.desktop
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+Creating summariser <summary>
+Created the tree successfully using proyek/rencana.jmx
+Starting standalone test @ 2026 Dec 19 22:55:03 WIB (1797695703615)
+Waiting for possible Shutdown/StopTestNow/HeapDump/ThreadDump message on port 4445
+summary +      1 in 00:00:01 =    0.8/s Avg:   487 Min:   487 Max:   487 Err:     0 (0.00%) Active: 114 Started: 114 Finished: 0
+summary +   2587 in 00:00:25 =  103.0/s Avg:  1284 Min:   153 Max:  3304 Err:     0 (0.00%) Active: 192 Started: 192 Finished: 0
+summary =   2588 in 00:00:26 =   98.3/s Avg:  1284 Min:   153 Max:  3304 Err:     0 (0.00%)
+summary +   2932 in 00:00:30 =   97.8/s Avg:  1436 Min:   253 Max:  2971 Err:     0 (0.00%) Active: 192 Started: 192 Finished: 0
+summary =   5520 in 00:00:56 =   98.0/s Avg:  1365 Min:   153 Max:  3304 Err:     0 (0.00%)
+summary +   3370 in 00:00:30 =  112.3/s Avg:  1222 Min:   248 Max:  2673 Err:     0 (0.00%) Active: 192 Started: 192 Finished: 0
+summary =   8890 in 00:01:26 =  103.0/s Avg:  1311 Min:   153 Max:  3304 Err:     0 (0.00%)
+summary +   3309 in 00:00:30 =  110.3/s Avg:  1253 Min:   434 Max:  2325 Err:     0 (0.00%) Active: 192 Started: 192 Finished: 0
+summary =  12199 in 00:01:56 =  104.9/s Avg:  1295 Min:   153 Max:  3304 Err:     0 (0.00%)
+summary +    452 in 00:00:05 =   86.4/s Avg:  1636 Min:   964 Max:  2305 Err:     0 (0.00%) Active: 0 Started: 192 Finished: 192
+summary =  12651 in 00:02:02 =  104.1/s Avg:  1307 Min:   153 Max:  3304 Err:     0 (0.00%)
+Tidying up ...    @ 2026 Dec 19 22:57:05 WIB (1797695825252)
+... end of run
