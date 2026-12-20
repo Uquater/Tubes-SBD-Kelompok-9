@@ -34,8 +34,19 @@ function Assert-Lab {
     }
 }
 
+function Test-LabPort {
+    $tcp = New-Object System.Net.Sockets.TcpClient
+    try {
+        $tcp.Connect('127.0.0.1', $port)
+        return $true
+    } catch [System.Net.Sockets.SocketException] {
+        return $false
+    } finally {
+        $tcp.Dispose()
+    }
+}
 function Start-Lab([string]$InitialSql) {
-    if (Get-NetTCPConnection -State Listen -LocalPort $port -ErrorAction SilentlyContinue) {
+    if (Test-LabPort) {
         if ($InitialSql) { throw "Port $port sudah digunakan." }
         Assert-Lab
         return
@@ -48,7 +59,7 @@ function Start-Lab([string]$InitialSql) {
     $process = Start-Process -FilePath "$bin/mysqld.exe" -ArgumentList $quoted -PassThru -WindowStyle Hidden
     for ($attempt = 0; $attempt -lt 60; $attempt++) {
         if ($process.HasExited) { throw "MySQL berhenti. Lihat $lab/mysql.log." }
-        if (Get-NetTCPConnection -State Listen -LocalPort $port -ErrorAction SilentlyContinue) {
+        if (Test-LabPort) {
             Assert-Lab
             return
         }
@@ -62,7 +73,7 @@ switch ($Action) {
         if ((Test-Path -LiteralPath $lab) -or (Test-Path -LiteralPath 'local.json')) {
             throw 'Instans atau konfigurasi sudah ada. Inisialisasi dihentikan.'
         }
-        if (Get-NetTCPConnection -State Listen -LocalPort $port -ErrorAction SilentlyContinue) {
+        if (Test-LabPort) {
             throw "Port $port sudah digunakan."
         }
         New-Item -ItemType Directory -Path $lab,$proof -Force | Out-Null

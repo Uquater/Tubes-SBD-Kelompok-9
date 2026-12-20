@@ -1,0 +1,29 @@
+NIAGA - PELUNCUR WINDOWS KELOMPOK 9
+
+Di Kode_Windows.zip terbaru, launcher sudah disertakan. Jika memakai
+Update_Launcher_Niaga.zip, ekstrak isinya ke C:\TubesSBD\repo yang sudah
+memiliki app.py. Jika niaga-windows.ps1 sudah diedit sendiri, simpan
+salinannya dulu sebelum mengekstrak ZIP pembaruan.
+
+SUDAH TERPASANG
+2_JALANKAN_NIAGA.bat membuka http://127.0.0.1:18409/ di browser.
+Biarkan terminal pertama terbuka. Klik ulang untuk membuka tab lagi.
+Login memakai akun lokal laptop tersebut. Jangan tampilkan local.json
+di proyektor. Jika browser tidak terbuka, buka alamat tadi secara manual.
+5_CEK_KESIAPAN.bat memeriksa server, database, filter PAID dan halaman web.
+Latihan: Daftar pesanan > PAID > 2025-12-01 hingga 2026-01-01 > Cari > Detail.
+3_BUKA_MYSQL.bat masuk sebagai admin database praktikum db_ecommerce.
+Mulai dengan SHOW TABLES; lalu DESCRIBE pelanggan; dan exit untuk keluar.
+Perubahan SQL langsung mengenai data demo. Jangan gunakan untuk coba hapus.
+4_HENTIKAN_NIAGA.bat menghentikan web dan MySQL praktikum. Tutup sesi SQL
+dan pastikan tidak ada checkout, backup atau pengujian yang sedang berjalan.
+
+LAPTOP BARU
+Ekstrak Kode_Windows.zip terbaru. Pasang Python 3.12 dan ekstrak MySQL
+sesuai README.md. Jalankan 1_INSTALL_NIAGA.bat satu kali
+dengan internet untuk pustaka Python. Tunggu sampai selesai, lalu klik 2.
+Jika konfigurasi sudah ada, installer berhenti tanpa membuat ulang data.
+Jika instalasi belum lengkap, jangan hapus Windows\privat atau jalankan Init
+berulang. Baca pesan kesalahan dan cek lokasi file.
+
+Paket tidak membawa data, kata sandi, Python, atau MySQL dari laptop ketua.

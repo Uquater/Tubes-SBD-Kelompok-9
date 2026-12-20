@@ -2,7 +2,7 @@
 
 ## Berkas presentasi
 
-[Rilis presentasi Kelompok 9](https://github.com/Uquater/Tubes-SBD-Kelompok-9/releases/tag/presentasi-kelompok-9) memuat video demo, PowerPoint, dan salinan laporan untuk dibaca publik. Dashboard Mac tetap tersedia di folder `hasil`. Uji awal Windows dan bukti pemulihan ada di `hasil-windows`.
+[Rilis presentasi Kelompok 9](https://github.com/Uquater/Tubes-SBD-Kelompok-9/releases/tag/presentasi-kelompok-9) memuat kode Windows, video demo, PowerPoint, dan salinan laporan untuk dibaca publik. Dashboard Mac tetap tersedia di folder `hasil`. Uji awal Windows dan bukti pemulihan ada di `hasil-windows`.
 
 ## Menjalankan di Windows
 
@@ -12,6 +12,14 @@ Gunakan Windows PowerShell 5.1 bawaan, [Python 3.12 untuk Windows](https://www.p
 C:\TubesSBD\Windows\alat\mysql-8.4.7-winx64\bin\mysqld.exe
 C:\TubesSBD\Windows\alat\apache-jmeter-5.6.3\bin\jmeter.bat
 ```
+
+### Cara cepat lewat launcher
+
+- **Laptop baru**. Ekstrak [Kode_Windows.zip](https://github.com/Uquater/Tubes-SBD-Kelompok-9/releases/download/presentasi-kelompok-9/Kode_Windows.zip), siapkan Python dan MySQL sesuai langkah di atas, lalu klik **1_INSTALL_NIAGA.bat** satu kali.
+- **Instalasi lama**. Ekstrak [Update_Launcher_Niaga.zip](https://github.com/Uquater/Tubes-SBD-Kelompok-9/releases/download/presentasi-kelompok-9/Update_Launcher_Niaga.zip) di folder repo yang berisi `app.py`.
+- Klik **2_JALANKAN_NIAGA.bat** untuk membuka aplikasi. Biarkan terminal launcher terbuka. Klik **5_CEK_KESIAPAN.bat** saat aplikasi berjalan untuk menguji database, filter PAID, dan halaman web. Klik **4_HENTIKAN_NIAGA.bat** setelah aktivitas demo selesai.
+
+[BACA_LAUNCHER.txt](BACA_LAUNCHER.txt) juga menjelaskan cara membuka konsol MySQL praktikum. Perintah PowerShell berikut tersedia untuk menjalankan langkah yang sama secara manual.
 
 ```powershell
 Set-Location C:\TubesSBD\repo
