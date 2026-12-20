@@ -1,15 +1,15 @@
-import os, json, bcrypt, pymysql
+import json, bcrypt, pymysql
 from contextlib import closing
-from pathlib import Path
 from flask import Flask, request, session, abort, jsonify, send_from_directory
 from waitress import serve
+from koneksi import connect as connect_mysql, local_config_path
 
-cfg=json.loads(Path('local.json').read_text())
+cfg=json.loads(local_config_path().read_text(encoding='utf-8'))
 app=Flask(__name__)
 app.secret_key=cfg['secret']
 app.config['SESSION_COOKIE_SAMESITE']='Strict'
 def connect():
-    return pymysql.connect(unix_socket=os.environ['MYSQL_UNIX_PORT'],user='layanan',password=cfg['layanan'],database='db_ecommerce',cursorclass=pymysql.cursors.DictCursor)
+    return connect_mysql(user='layanan',password=cfg['layanan'],database='db_ecommerce',cursorclass=pymysql.cursors.DictCursor)
 @app.get('/')
 def index():
     return send_from_directory(app.root_path,'index.html')

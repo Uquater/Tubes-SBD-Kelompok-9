@@ -1,12 +1,19 @@
-import os,time,json,pymysql
-db=pymysql.connect(unix_socket=os.environ['MYSQL_UNIX_PORT'],user='root',database='db_ecommerce',local_infile=True,autocommit=True)
+import time,json
+from koneksi import connect
+
+db=connect(user='root',database='db_ecommerce',local_infile=True,autocommit=True,lab_only=True)
 c=db.cursor()
 def query(sql):
     c.execute(sql)
     print(sql,flush=True)
     for row in c.fetchall():print(*row,flush=True)
+tables=['pelanggan','produk','pesanan','detail_pesanan']
+for name in tables:
+    c.execute(f'SELECT EXISTS(SELECT 1 FROM {name})')
+    if c.fetchone()[0]:
+        raise RuntimeError(f'Impor dibatalkan. Tabel {name} sudah berisi data.')
 times={}
-for name in ['pelanggan','produk','pesanan','detail_pesanan']:
+for name in tables:
     cols=' (pelanggan_id,nama_lengkap,email,kota,tanggal_daftar)' if name=='pelanggan' else ''
     start=time.monotonic()
     query(f"LOAD DATA LOCAL INFILE 'data/{name}.csv' INTO TABLE {name} FIELDS TERMINATED BY ','"+cols)

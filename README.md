@@ -1,5 +1,58 @@
 # Sistem Manajemen Transaksi E-Commerce — Kelompok 9
 
+## Berkas presentasi
+
+[Rilis presentasi Kelompok 9](https://github.com/Uquater/Tubes-SBD-Kelompok-9/releases/tag/presentasi-kelompok-9) memuat video demo, PowerPoint, dan salinan laporan untuk dibaca publik. Dashboard Mac tetap tersedia di folder `hasil`. Uji awal Windows dan bukti pemulihan ada di `hasil-windows`.
+
+## Menjalankan di Windows
+
+Gunakan Windows PowerShell 5.1 bawaan, [Python 3.12 untuk Windows](https://www.python.org/downloads/windows/) dan [MySQL 8.4.7 ZIP untuk Windows x64](https://cdn.mysql.com/archives/mysql-8.4/mysql-8.4.7-winx64.zip). Letakkan checkout atau isi ZIP sumber di `C:\TubesSBD\repo`. Untuk menjalankan JMeter, siapkan Java dan [Apache JMeter 5.6.3 ZIP](https://downloads.apache.org/jmeter/binaries/apache-jmeter-5.6.3.zip). Ekstrak arsip berikut ke folder `Windows\alat`, sejajar dengan checkout.
+
+```text
+C:\TubesSBD\Windows\alat\mysql-8.4.7-winx64\bin\mysqld.exe
+C:\TubesSBD\Windows\alat\apache-jmeter-5.6.3\bin\jmeter.bat
+```
+
+```powershell
+Set-Location C:\TubesSBD\repo
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+powershell.exe -NoProfile -File .\niaga-windows.ps1 Init
+powershell.exe -NoProfile -File .\niaga-windows.ps1 App
+```
+
+`Init` hanya untuk instalasi pertama. Skrip membuat instans baru pada 127.0.0.1:13306 dengan data fiktif. Aplikasi berjalan di [localhost:18409](http://127.0.0.1:18409). Sandi akun `admin`, `operator`, `manajer`, dan `uji` ada di `Windows\privat\local.json`. Buka secara pribadi saat menyiapkan demo. Tekan Ctrl+C pada terminal aplikasi untuk menghentikannya dan jalankan `powershell.exe -NoProfile -File .\niaga-windows.ps1 StopDb` untuk menghentikan MySQL secara terpisah. Untuk membuka kembali, jalankan `App`.
+
+Untuk menyalin sandi demo admin di laptop presentasi, jalankan perintah ini dari PowerShell kedua, lalu tempel ke kolom sandi. Siapkan login sebelum memproyeksikan layar.
+
+```powershell
+(Get-Content C:\TubesSBD\Windows\privat\local.json -Raw | ConvertFrom-Json).admin | Set-Clipboard
+```
+
+Saat aplikasi berjalan, gunakan terminal kedua untuk pengujian.
+
+```powershell
+powershell.exe -NoProfile -File .\niaga-windows.ps1 JMeter -Threads 1 -Seconds 12
+powershell.exe -NoProfile -File .\niaga-windows.ps1 Verify
+```
+
+Rencana JMeter mengarah ke localhost. Uji singkat memeriksa alur dan membuat dashboard di `Windows\hasil`. Setiap checkout menambah pesanan fiktif dan mengurangi stok. `Verify` memerlukan setidaknya satu checkout dari akun uji.
+
+Untuk backup, pemeliharaan, dan pemulihan pada instans praktikum, gunakan perintah berikut.
+
+```powershell
+powershell.exe -NoProfile -File .\backup-windows.ps1 Full
+powershell.exe -NoProfile -File .\backup-windows.ps1 Arsip
+powershell.exe -NoProfile -File .\backup-windows.ps1 Verifikasi
+powershell.exe -NoProfile -File .\jadwal-backup-windows.ps1
+# Hentikan aplikasi sebelum perintah berikut. MySQL utama tetap berjalan.
+powershell.exe -NoProfile -File .\niaga-windows.ps1 Recover
+```
+
+PITR memulihkan satu penanda fiktif ke instans kedua pada port 13307. Skrip mencatat pembandingan jumlah baris dan checksum pada `Windows\hasil`. Task Scheduler berjalan dengan akun Windows yang terdaftar saat pengguna login. Arsip binlog dan full backup memerlukan MySQL praktikum aktif. Tiga folder backup mensimulasikan aturan 3-2-1. Lindungi seluruh `Windows\privat` dan simpan hanya bukti yang relevan ke Git.
+
+## Menjalankan di macOS
+
 Aplikasi praktikum lokal. Gunakan direktori kerja kosong di macOS dengan Python 3.12, MySQL Community Server 8.4, Java 17 dan JMeter 5.6.3. Perintah di bawah mengasumsikan peralatan tersebut sudah masuk PATH. Gunakan instans baru yang hanya membuka soket lokal, terpisah dari basis data pribadi. Seluruh data bersifat fiktif. Jalankan dari direktori berisi file ini.
 
 ## Persiapan

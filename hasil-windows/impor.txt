@@ -1,0 +1,40 @@
+LOAD DATA LOCAL INFILE 'data/pelanggan.csv' INTO TABLE pelanggan FIELDS TERMINATED BY ',' (pelanggan_id,nama_lengkap,email,kota,tanggal_daftar)
+SHOW WARNINGS LIMIT 3
+SELECT COUNT(*) FROM pelanggan
+3000
+ANALYZE TABLE pelanggan
+db_ecommerce.pelanggan analyze status OK
+LOAD DATA LOCAL INFILE 'data/produk.csv' INTO TABLE produk FIELDS TERMINATED BY ','
+SHOW WARNINGS LIMIT 3
+SELECT COUNT(*) FROM produk
+3000
+ANALYZE TABLE produk
+db_ecommerce.produk analyze status OK
+LOAD DATA LOCAL INFILE 'data/pesanan.csv' INTO TABLE pesanan FIELDS TERMINATED BY ','
+SHOW WARNINGS LIMIT 3
+SELECT COUNT(*) FROM pesanan
+1000000
+ANALYZE TABLE pesanan
+db_ecommerce.pesanan analyze status OK
+LOAD DATA LOCAL INFILE 'data/detail_pesanan.csv' INTO TABLE detail_pesanan FIELDS TERMINATED BY ','
+SHOW WARNINGS LIMIT 3
+SELECT COUNT(*) FROM detail_pesanan
+1000000
+ANALYZE TABLE detail_pesanan
+db_ecommerce.detail_pesanan analyze status OK
+SELECT TABLE_NAME,DATA_LENGTH,INDEX_LENGTH FROM information_schema.TABLES WHERE TABLE_SCHEMA='db_ecommerce'
+detail_pesanan 44630016 36765696
+pelanggan 245760 147456
+pesanan 48824320 60948480
+produk 212992 0
+SELECT status_pesanan, COUNT(*) FROM pesanan GROUP BY status_pesanan
+CANCELLED 59816
+PAID 339589
+PENDING 119769
+SHIPPED 480826
+SELECT COUNT(*) FROM pesanan p LEFT JOIN pelanggan c USING(pelanggan_id) WHERE c.pelanggan_id IS NULL
+0
+SELECT COUNT(*) FROM detail_pesanan d LEFT JOIN produk pr USING(produk_id) LEFT JOIN pesanan p USING(pesanan_id) WHERE p.pesanan_id IS NULL OR pr.produk_id IS NULL
+0
+SELECT COUNT(*) FROM pesanan p LEFT JOIN (SELECT pesanan_id,SUM(subtotal) AS nilai FROM detail_pesanan GROUP BY pesanan_id) s USING(pesanan_id) WHERE nilai IS NULL OR nilai<>total_harga
+0

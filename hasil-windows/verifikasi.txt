@@ -1,0 +1,22 @@
+1 operator OK manajer 1142
+2 operator OK manajer 1142
+3 operator OK manajer 1142
+4 operator OK manajer 1142
+5 operator OK manajer 1142
+6 manajer OK operator 1142
+7 admin OK operator 1142
+8 admin OK operator 1142
+9 admin OK operator 1142
+10 admin OK manajer 1142
+UPDATE stok setelah REVOKE: 1142
+UPDATE stok setelah GRANT ulang: OK
+UPDATE harga operator: 1143
+Audit: ('uji', 5000, 4999)
+Dekripsi kontak uji OK
+Login admin OK
+Login uji OK
+Login operator OK
+Login manajer OK
+Nama berapostrof tanpa akun: 401
+CRUD pelanggan OK
+CRUD produk OK

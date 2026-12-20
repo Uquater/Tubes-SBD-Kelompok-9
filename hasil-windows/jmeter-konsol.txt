@@ -1,0 +1,13 @@
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+Creating summariser <summary>
+Created the tree successfully using rencana.jmx
+Starting standalone test @ 2026 Dec 20 11:42:22 GMT+07:00 (1797741742472)
+Waiting for possible Shutdown/StopTestNow/HeapDump/ThreadDump message on port 4445
+summary +     11 in 00:00:08 =    1.4/s Avg:    86 Min:    43 Max:   233 Err:     0 (0.00%) Active: 1 Started: 1 Finished: 0
+summary +      6 in 00:00:04 =    1.6/s Avg:    81 Min:    37 Max:   193 Err:     0 (0.00%) Active: 0 Started: 1 Finished: 1
+summary =     17 in 00:00:12 =    1.4/s Avg:    84 Min:    37 Max:   233 Err:     0 (0.00%)
+Tidying up ...    @ 2026 Dec 20 11:42:34 GMT+07:00 (1797741754429)
+... end of run

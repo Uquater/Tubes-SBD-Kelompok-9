@@ -10,3 +10,5 @@ data/
 *.log
 replay.sql
 __pycache__/
+durasi.json
+import.json

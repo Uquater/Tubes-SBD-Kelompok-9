@@ -1,0 +1,20 @@
+[
+  {
+    "TaskName": "TubesSBD-K9-Niaga-Full",
+    "LastRunTime": "2026-12-20T11:47:50+07:00",
+    "LastTaskResult": 0,
+    "NextRunTime": "2026-12-27T01:00:00+07:00"
+  },
+  {
+    "TaskName": "TubesSBD-K9-Niaga-Arsip",
+    "LastRunTime": "1999-11-30T00:00:00+07:00",
+    "LastTaskResult": 267011,
+    "NextRunTime": "2026-12-21T00:00:00+07:00"
+  },
+  {
+    "TaskName": "TubesSBD-K9-Niaga-Verifikasi",
+    "LastRunTime": "1999-11-30T00:00:00+07:00",
+    "LastTaskResult": 267011,
+    "NextRunTime": "2026-12-21T07:00:00+07:00"
+  }
+]

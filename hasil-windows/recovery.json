@@ -1,0 +1,51 @@
+{
+  "dump_bytes": 87428610,
+  "backup_seconds": 2.8429999999934807,
+  "restore_seconds": 33.26500000001397,
+  "pitr_and_check_seconds": 34.23399999999674,
+  "position": [
+    "binlog.000002",
+    158,
+    526
+  ],
+  "incident_time": "2026-12-20 11:44:14.865122",
+  "marker": 3002,
+  "marker_on_primary": 0,
+  "marker_on_recovery": 1,
+  "before": {
+    "pesanan": [
+      1000003,
+      3384766676
+    ],
+    "detail_pesanan": [
+      1000003,
+      4001045107
+    ],
+    "produk": [
+      3000,
+      3019291466
+    ],
+    "pelanggan": [
+      3001,
+      1047773294
+    ]
+  },
+  "after": {
+    "pesanan": [
+      1000003,
+      3384766676
+    ],
+    "detail_pesanan": [
+      1000003,
+      4001045107
+    ],
+    "produk": [
+      3000,
+      3019291466
+    ],
+    "pelanggan": [
+      3001,
+      1047773294
+    ]
+  }
+}
